@@ -1,0 +1,48 @@
+# A股量化交易系统配置
+
+# 数据存储
+storage:
+  data_dir: "./data"
+  parquet_dir: "./data/parquet"
+  db_path: "./data/quant.db"
+
+# 交易参数
+trading:
+  commission_rate: 0.0003  # 万三佣金
+  slippage: 0.001          # 0.1% 滑点
+  stamp_tax: 0.001         # 千一印花税(卖出)
+  initial_capital: 1000000 # 初始资金100万
+
+# 数据同步
+data_sync:
+  # akshare 数据源
+  symbols: []  # 空则同步全市场
+  start_date: "20200101"
+  frequency: "daily"  # daily, weekly, monthly
+
+# 回测参数
+backtest:
+  default_start: "20230101"
+  default_end: "20241231"
+  benchmark: "000300"  # 沪深300
+
+# 服务器
+server:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+
+# JWT认证
+auth:
+  secret_key: "your-secret-key-change-in-production"
+  algorithm: "HS256"
+  access_token_expire_hours: 8
+
+# Redis (Celery)
+redis:
+  url: "redis://localhost:6379/0"
+
+# 日志
+logging:
+  level: "INFO"
+  file: "./data/logs/quant.log"
